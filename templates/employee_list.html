@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; background: #f6f6f6; }
+        h2 { text-align: center; }
+        table { width: 90%; margin: auto; border-collapse: collapse; background: #fff; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: center; }
+        th { background: #333; color: #fff; }
+        a.btn { padding: 8px 14px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+        a.btn:hover { background: #0056b3; }
+        .top-btn { display: flex; justify-content: center; margin-bottom: 25px; }
+    </style>
+</head>
+<body>
+
+<h2>Employee Management System</h2>
+
+<div class="top-btn">
+    <a href="{% url 'employee_create' %}" class="btn">➕ Add New Employee</a>
+</div>
+
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Date Joined</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for emp in employees %}
+    <tr>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.salary }}</td>
+        <td>{{ emp.date_joined }}</td>
+        <td>
+            <a href="/update/{{ emp.id }}/">Edit</a> | 
+            <a href="/delete/{{ emp.id }}/">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

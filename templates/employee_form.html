@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Form</title>
+    <style>
+        body { font-family: Arial; padding: 30px; }
+        form { max-width: 500px; margin: auto; }
+        input, select {
+            width: 100%; padding: 10px; margin: 10px 0;
+            border: 1px solid #ccc; border-radius: 5px;
+        }
+        button {
+            width: 100%; padding: 10px;
+            background: blue; color: white; border: none;
+            border-radius: 5px;
+        }
+        a { display: block; text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Employee Form</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Name" 
+           value="{{ employee.name|default:'' }}" required>
+
+    <input type="email" name="email" placeholder="Email"
+           value="{{ employee.email|default:'' }}" required>
+
+    <input type="text" name="department" placeholder="Department"
+           value="{{ employee.department|default:'' }}" required>
+
+    <input type="number" name="salary" placeholder="Salary"
+           value="{{ employee.salary|default:'' }}" required>
+
+    <input type="date" name="date_joined"
+           value="{{ employee.date_joined|default:'' }}" required>
+
+    <button type="submit">Save</button>
+</form>
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+<a href="/">← Back to Employee List</a>
+
+</body>
+</html>
+
